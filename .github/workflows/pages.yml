@@ -1,0 +1,72 @@
+# 検査 → データの取得とビルド → 公開。前の段階が失敗で終わったら公開せず、前のページを残す。
+# 一部のデータを取得できないだけなら、ビルドは失敗にせず、前回の値で補う（scripts/build.mjs）。
+#
+# - 外部の Action は、すり替えを防ぐためコミットの SHA で固定する。更新は Dependabot が提案する
+# - 公開する権限は deploy だけに与え、外部のデータを扱う build には渡さない
+name: ページを更新して公開
+
+on:
+  schedule:
+    # 1 日 1 回、日本時間の午前 1:17（cron は UTC で書く）。
+    # 朝 7 時までに終わらせるため、開始が遅れても 5 時間半ほど余裕を見ている
+    - cron: "17 16 * * *"
+  workflow_dispatch:
+    inputs:
+      fresh:
+        description: 前回のデータを引き継がずに作り直す
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    # 手動実行ではほかのブランチも選べるため、main 以外からは公開しない
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/checks.yml
+
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read # 公開先の URL を調べる
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          FRESH: ${{ inputs.fresh }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

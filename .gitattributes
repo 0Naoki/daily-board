@@ -1,0 +1,2 @@
+# 改行は、Windows で取り出したときも LF にそろえる
+* text=auto eol=lf

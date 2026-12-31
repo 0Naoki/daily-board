@@ -1,0 +1,20 @@
+# GitHub Actions の更新を、週 1 回プルリクエストにする（npm の依存パッケージはない）。
+# 公開直後の不具合や乗っ取りを避けるため、7 日たった版だけを対象にする
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      # メジャー更新は使い方が変わりうるので、まとめずに 1 件ずつ出す
+      actions-minor-patch:
+        update-types: [minor, patch]

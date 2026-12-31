@@ -1,0 +1,12 @@
+{
+  "name": "daily-board",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check site/app.js && node --test \"test/*.test.mjs\""
+  }
+}

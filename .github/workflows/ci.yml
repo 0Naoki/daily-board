@@ -1,0 +1,18 @@
+# プルリクエスト（Dependabot の更新を含む）を、取り込む前に検査する
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/checks.yml

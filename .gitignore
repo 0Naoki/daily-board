@@ -1,0 +1,28 @@
+# ビルドの結果
+_site/
+node_modules/
+*.log
+
+# 秘密情報（公開リポジトリに含めない）
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# 手元だけの設定やメモ
+.claude/
+.codex/
+.vscode/
+.idea/
+*.local
+*.local.*
+
+# OS が作るファイル
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+*~
