@@ -32,28 +32,7 @@
 
 ## しくみ
 
-```mermaid
-flowchart TB
-  jma["気象庁<br>（天気・警報・地震）"]
-  daily["Frankfurter（為替）<br>財務省（日本国債）<br>米国財務省（米国債）<br>JPCERT/CC（注意喚起）<br>内閣府（祝日）"]
-  fonts["Google Fonts（書体）"]
-
-  subgraph actions["GitHub Actions（1 日 1 回と、push・手動実行のとき）"]
-    direction LR
-    check["検査"] --> build["データの取得と<br>ビルド"] --> deploy["公開"]
-  end
-
-  pages["GitHub Pages<br>（画面と data.json）"]
-  browser["ブラウザ"]
-
-  jma --> actions
-  daily --> actions
-  actions --> pages
-  pages -. "前回の値" .-> actions
-  pages --> browser
-  jma -- "開いたときと、1 時間以上<br>たって戻ってきたとき" --> browser
-  fonts --> browser
-```
+![データの流れの図。1 日 1 回と、push・手動実行のときは、GitHub Actions が検査、データの取得とビルド、公開の順に進め、画面と data.json を GitHub Pages に置く。取得とビルドでは、すべての取得元のデータと、公開中の前回の値を読む。ページを見るときは、ブラウザが GitHub Pages の画面と data.json、Google Fonts の書体を読み込み、天気・警報・地震は気象庁から直接取り直す](docs/flow.svg)
 
 - 朝 7〜8 時に見る前提で、GitHub Actions が 1 日 1 回、日本時間の午前 1:17 に全データを集め、`data.json` と一緒に公開する。`main` に push したときと、手動で実行したときも、同じように集め直す
 - 公開の前に、毎回 `npm run check` で検査する。検査に通らなければ公開せず、前のページが残る

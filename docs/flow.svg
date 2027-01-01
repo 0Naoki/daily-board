@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="495" viewBox="20 12 640 440" role="img" aria-labelledby="title">
+  <title id="title">データを集めて公開し、ブラウザに表示するまでの流れ</title>
+  <style>
+    text { font: 14px "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; }
+    .box text { text-anchor: middle; dominant-baseline: central; }
+    .box .name { font-weight: 700; }
+    .head { font-size: 13px; fill: #4d5b70; }
+    .note { font-size: 13px; fill: #4d5b70; text-anchor: middle; }
+    .page { fill: #fff; }
+    .arrow { stroke: #6b7787; stroke-width: 1.5; fill: none; }
+    .back { stroke-dasharray: 5 4; }
+    .jma rect { fill: #e1f5ee; stroke: #0f6e56; }
+    .jma text { fill: #085041; }
+    .daily rect { fill: #eeedfe; stroke: #534ab7; }
+    .daily text { fill: #3c3489; }
+    .github rect { fill: #e6f1fb; stroke: #185fa5; }
+    .github text { fill: #0c447c; }
+    .github .step { fill: #fff; }
+    .local rect { fill: #efefef; stroke: #5e5e5e; }
+    .local text { fill: #444; }
+
+    @media (prefers-color-scheme: dark) {
+      .head, .note { fill: #b3bfcf; }
+      .page { fill: #0d1117; }
+      .arrow { stroke: #8b949e; }
+      .jma rect { fill: #085041; stroke: #5dcaa5; }
+      .jma text { fill: #9fe1cb; }
+      .daily rect { fill: #3c3489; stroke: #afa9ec; }
+      .daily text { fill: #cecbf6; }
+      .github rect { fill: #0c447c; stroke: #85b7eb; }
+      .github text { fill: #cfe3f8; }
+      .github .step { fill: #0d1117; }
+      .local rect { fill: #444; stroke: #b3b3b3; }
+      .local text { fill: #d1d1d1; }
+    }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path class="arrow" d="M2 1L8 5L2 9"/>
+    </marker>
+  </defs>
+  <rect class="page" x="20" y="12" width="640" height="440" rx="12"/>
+
+  <text class="head" x="40" y="40">1日1回と、push・手動実行のとき：データを集めて公開</text>
+  <g class="box jma">
+    <rect x="40" y="54" width="182" height="52" rx="8"/>
+    <text class="name" x="131" y="70">気象庁</text>
+    <text x="131" y="91">天気・警報・地震</text>
+  </g>
+  <g class="box daily">
+    <rect x="40" y="114" width="182" height="136" rx="8"/>
+    <text x="131" y="134">Frankfurter（為替）</text>
+    <text x="131" y="158">財務省（日本国債）</text>
+    <text x="131" y="182">米国財務省（米国債）</text>
+    <text x="131" y="206">JPCERT/CC（注意喚起）</text>
+    <text x="131" y="230">内閣府（祝日）</text>
+  </g>
+  <g class="box github">
+    <rect x="252" y="54" width="188" height="196" rx="8"/>
+    <text class="name" x="346" y="73">GitHub Actions</text>
+    <rect class="step" x="276" y="94" width="140" height="32" rx="8"/>
+    <text x="346" y="110">1. 検査</text>
+    <rect class="step" x="276" y="148" width="140" height="32" rx="8"/>
+    <text x="346" y="164">2. 取得とビルド</text>
+    <rect class="step" x="276" y="202" width="140" height="32" rx="8"/>
+    <text x="346" y="218">3. 公開</text>
+    <rect x="510" y="146" width="130" height="90" rx="8"/>
+    <text class="name" x="575" y="180">GitHub Pages</text>
+    <text x="575" y="203">画面と data.json</text>
+  </g>
+  <path class="arrow" d="M222 80H237V164"/>
+  <path class="arrow" d="M222 164H268" marker-end="url(#tip)"/>
+  <path class="arrow" d="M346 126V140" marker-end="url(#tip)"/>
+  <path class="arrow" d="M346 180V194" marker-end="url(#tip)"/>
+  <path class="arrow" d="M416 218H502" marker-end="url(#tip)"/>
+  <path class="arrow back" d="M510 164H424" marker-end="url(#tip)"/>
+  <text class="note" x="475" y="154">前回の値</text>
+
+  <text class="head" x="40" y="290">ページを見るとき：ブラウザが読み込む</text>
+  <g class="box jma">
+    <rect x="40" y="304" width="182" height="52" rx="8"/>
+    <text class="name" x="131" y="320">気象庁</text>
+    <text x="131" y="341">天気・警報・地震</text>
+  </g>
+  <g class="box local">
+    <rect x="40" y="380" width="182" height="52" rx="8"/>
+    <text class="name" x="131" y="396">Google Fonts</text>
+    <text x="131" y="417">書体</text>
+    <rect x="510" y="304" width="130" height="128" rx="8"/>
+    <text class="name" x="575" y="368">ブラウザ</text>
+  </g>
+  <path class="arrow" d="M575 236V296" marker-end="url(#tip)"/>
+  <path class="arrow" d="M222 330H502" marker-end="url(#tip)"/>
+  <text class="note" x="362" y="320">開いたときに、最新の値を取り直す</text>
+  <text class="note" x="362" y="350">1時間以上たって戻ってきたときも</text>
+  <path class="arrow" d="M222 406H502" marker-end="url(#tip)"/>
+</svg>
