@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "name": "きょうのボード",
+  "short_name": "きょうのボード",
+  "description": "天気、警報、為替、金利、地震、脆弱性情報をまとめて見るページ",
+  "display": "standalone",
+  "lang": "ja",
+  "theme_color": "#0c1734",
+  "background_color": "#0c1734",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

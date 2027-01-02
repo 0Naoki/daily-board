@@ -37,7 +37,14 @@ async function build(bodies, env = {}) {
 test("初回の公開：すべてのデータと画面のファイルがそろう", async () => {
   const { data } = await build(responses());
   assert.deepEqual(Object.keys(data).sort(), Object.keys(SOURCES).sort());
-  for (const file of ["index.html", "style.css", "app.js", "sources.mjs"]) {
+  for (const file of [
+    "index.html",
+    "style.css",
+    "app.js",
+    "sources.mjs",
+    "sw.js",
+    "manifest.webmanifest",
+  ]) {
     assert.ok(existsSync(`_site/${file}`), file);
   }
 });

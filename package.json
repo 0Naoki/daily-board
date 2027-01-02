@@ -7,6 +7,6 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node --check site/app.js && node --test \"test/*.test.mjs\""
+    "check": "node --check site/app.js && node --check site/sw.js && node --test \"test/*.test.mjs\""
   }
 }

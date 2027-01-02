@@ -47,8 +47,8 @@ const isMissed = (id, now) => {
   return !busy.has("saved") && (!at || Date.parse(at) < since);
 };
 
-const REOPEN = "ページを開き直すと更新します。";
-const LATE = "ページを開き直しても変わらないときは、公開側の更新が遅れています。";
+const REOPEN = "通信できるときに開き直すと更新します。";
+const LATE = "通信できるときに開き直しても変わらないときは、公開側の更新が遅れています。";
 
 /** 欄ごとの知らせを出す。`html` が空なら隠す */
 const notice = (id, html) => {
@@ -677,17 +677,41 @@ async function fetchOnce(id, load) {
   render();
 }
 
-function refresh() {
-  fetchOnce("saved", async () => {
+/** 端末に保存した `data.json` の置き場所。同じドメインのほかのページと共用なので、名前で区別する */
+const openSaved = async () => caches.open("daily-board:data");
+
+/** `data.json` の中身のうち、手元のデータより新しいものを取り込む */
+async function merge(res) {
+  for (const [id, v] of Object.entries(await res.json())) {
+    if (!data[id] || v.at > data[id].at) data[id] = v;
+  }
+}
+
+/** `data.json` を読む。つながらないときは端末の保存版を使うが、次に戻ってきたときに取り直すよう、失敗として終える */
+async function loadSaved() {
+  try {
     const res = await fetch("./data.json", {
       cache: "no-cache",
       signal: AbortSignal.timeout(20_000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    for (const [id, v] of Object.entries(await res.json())) {
-      if (!data[id] || v.at > data[id].at) data[id] = v;
-    }
-  });
+    const copy = res.clone();
+    await merge(res);
+    // 保存できない環境でも、表示は続ける
+    openSaved()
+      .then((cache) => cache.put("./data.json", copy))
+      .catch(() => {});
+  } catch (e) {
+    const old = await openSaved()
+      .then((cache) => cache.match("./data.json"))
+      .catch(() => {});
+    if (old) await merge(old);
+    throw e;
+  }
+}
+
+function refresh() {
+  fetchOnce("saved", loadSaved);
   for (const [id, { live, load }] of Object.entries(SOURCES)) {
     if (!live) continue;
     fetchOnce(id, async () => {
@@ -705,6 +729,9 @@ $("alerts-none").textContent = `${CONFIG.alertsNewDays}日以内の発表はあ�
 
 // ---- 起動 ----
 refresh();
+navigator.serviceWorker
+  ?.register("./sw.js")
+  .catch((e) => console.warn("オフライン用の保存を準備できませんでした", e.message));
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) refresh();
 });

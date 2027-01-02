@@ -155,6 +155,32 @@ test("画面：予報が先に届いても、data.json の読み込みが終わ�
   includes(elements, { say: "今日は晴れ" });
 });
 
+test("画面：つながらないときは端末の保存版を出し、古いことを知らせる。つながれば保存し直す", async () => {
+  const saves = new Map();
+  globalThis.caches = {
+    open: async (name) => ({
+      match: async (key) => saves.get(`${name} ${key}`)?.clone(),
+      put: async (key, res) => void saves.set(`${name} ${key}`, res),
+    }),
+  };
+  try {
+    await open({ "./data.json": await saved(responses(), "2026-12-29T01:30:00+09:00") });
+    assert.deepEqual([...saves.keys()], ["daily-board:data ./data.json"]);
+
+    const { elements, error, warn } = await open({});
+    assert.deepEqual(error, []);
+    assert.ok(warn.some((line) => line.startsWith("saved を取得できませんでした")));
+    includes(elements, {
+      week: "晴れ",
+      money: "160.00",
+      warnings: "最新の警報・注意報を確認できていません",
+      "money-stale": "12/29 01:30 に取得した内容",
+    });
+  } finally {
+    delete globalThis.caches;
+  }
+});
+
 test("画面：降水確率は、図の範囲にかかる時間帯だけを示す", async () => {
   const bodies = responses();
   const data = await saved(bodies, NOW);

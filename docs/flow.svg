@@ -87,7 +87,9 @@
     <text class="name" x="131" y="396">Google Fonts</text>
     <text x="131" y="417">書体</text>
     <rect x="510" y="304" width="130" height="128" rx="8"/>
-    <text class="name" x="575" y="368">ブラウザ</text>
+    <text class="name" x="575" y="345">ブラウザ</text>
+    <text x="575" y="368">画面と data.json</text>
+    <text x="575" y="391">を保存</text>
   </g>
   <path class="arrow" d="M575 236V296" marker-end="url(#tip)"/>
   <path class="arrow" d="M222 330H502" marker-end="url(#tip)"/>
